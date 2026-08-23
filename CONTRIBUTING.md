@@ -30,13 +30,6 @@ If you'd rather your work not be listed here at all, open an issue and it comes 
 - **New rules need a failure they prevent.** "Don't use Inter" is in there because of what shipped before it was. If you can't name what goes wrong without your rule, it's a preference, and preferences belong in a style preset.
 - **Keep it terse.** The file is loaded into a context window on every design task. A paragraph that doesn't change a decision is a paragraph that costs tokens for nothing.
 
-Regenerate the React Bits index instead of hand-editing it:
-
-```bash
-cd skills/frontend-design-skill
-curl -sfL https://reactbits.dev/r/registry.json | python3 react-bits-catalog.py > react-bits.md
-```
-
 ## Testing install.sh
 
 ```bash

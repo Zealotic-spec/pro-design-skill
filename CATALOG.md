@@ -112,5 +112,5 @@ The three style presets (`minimalist`, `brutalist`, `stitch`) each carry their o
 | What | Where |
 |---|---|
 | **DESIGN.md library** — teardowns of 74 real design systems (Linear, Vercel, Stripe, Apple, Notion, Raycast, Figma, Supabase, Framer, Tesla, Nike, Spotify…). Colors, typography, layout, elevation, shapes, components, do's and don'ts, responsive behavior. | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) · MIT |
-| **React Bits** — 165 animated components installable through the shadcn CLI. The bundled [react-bits.md](skills/frontend-design-skill/react-bits.md) is a generated index grouped by bundle weight, so the model can pick without browsing. | [reactbits.dev](https://reactbits.dev) · MIT + Commons Clause |
+| **shadcn/ui** — base UI primitives (button, dialog, form, table, toast) via the `shadcn` MCP server, plus any third-party registry added to the project's `components.json`. | [ui.shadcn.com](https://ui.shadcn.com) · MIT |
 | **21st.dev MCP** — real components and themes instead of invented ones. Call order matters for quota: `get_inspiration` → `search` → `get_theme` (all free) → `get_component` (metered). | [21st.dev](https://21st.dev) |

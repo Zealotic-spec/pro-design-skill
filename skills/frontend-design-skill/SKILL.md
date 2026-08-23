@@ -75,31 +75,27 @@ Rules:
 - **Take the technique, not the look.** Scale logic, how the shadows are built, spacing rules — yes. Someone else's palette and fonts — no: a copied brand fails gate item 01 ("Point of view, not a template") and collides with the project's own brand kit.
 - On conflict this is priority level 4 — **below** the brand kit and the 10K checklist. Named a reference out loud in item 01? Then also say what you took and what you deliberately left.
 
-## React Bits — 165 animated components
+## shadcn/ui — base components
 
-**React projects only.** Catalog: [react-bits.md](react-bits.md) — name, what it does, and dependencies; grouped by weight. The user should not have to browse a component library: **you pick the component**, they see the finished result and one line of "took X because Y".
+The `shadcn` MCP server ships components from the official shadcn/ui registry and any
+registries added to the project's `components.json`. These are **UI primitives** (button,
+dialog, form, table, toast, combobox) — not an animation library. For a heroic per-screen
+effect (complex text reveals, shaders, cursor trails, 3D), reach for `apple-design`,
+`find-animation-opportunities`, `mcp__21st__*`, or hand-rolled GSAP/Motion instead.
 
-Selection order — top to bottom, first matching group wins:
+Call order:
 
-1. **No scene setup (96)** — CSS / GSAP / Motion. Take everything you can from here.
-2. **WebGL via ogl / physics (47)** — only if the effect carries meaning, not "it looks cool". One per page.
-3. **Heavy 3D, three.js (22)** — **only if the user explicitly asked for 3D.** It costs speed, and speed is gate item 08.
+1. `mcp__shadcn__search_items_in_registries` — find a component by intent.
+2. `mcp__shadcn__view_items_in_registries` — inspect the code before installing.
+3. `mcp__shadcn__get_item_examples_from_registries` — a ready demo, if one exists.
+4. `mcp__shadcn__get_add_command_for_items` → run the returned `npx shadcn@latest add ...`.
+
+Requires a `components.json` at the project root — if it's missing, run `npx shadcn@latest init` first.
+Third-party registries (not just `@shadcn`) work the same way, just a different prefix.
 
 Rules:
-- **One heroic effect per screen.** Two animated backgrounds plus shimmering text is slop, not craft.
-- **The component must repaint into brand tokens.** If it carries its own color and won't budge, don't take it — "we'll leave it as is" is not an answer.
+- **The component must repaint into brand tokens.** If it carries its own color and won't budge, don't take it.
 - **Installed one at a time, into a specific slot.** Not as a batch of "might as well".
-- Pick the variant matching the project stack: TS+Tailwind → `TS-TW`, JS+CSS → `JS-CSS`, etc. Requires an initialized shadcn (`components.json` at the root).
-
-```bash
-npx shadcn@latest add @react-bits/BlurText-TS-TW
-# refresh the catalog:
-curl -sfL https://reactbits.dev/r/registry.json | python3 react-bits-catalog.py > react-bits.md
-```
-
-**License MIT + Commons Clause:** using them in client sites, including paid ones, is fine. Selling the components themselves (as a template or a library assembled from them) is not.
-
-There is no official React Bits MCP; `reactbits-mcp-server` on npm is third-party and a year stale — don't install it. Catalog + CLI cover the job completely.
 
 ## Assets before generation, and free
 

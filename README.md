@@ -72,9 +72,7 @@ Nothing is ever deleted. An already-installed skill is skipped unless you pass `
 ```
 skills/frontend-design-skill/
 ├── SKILL.md          the gate, the orchestration, the hard bans
-├── reference.md      build specifics: type, icons, images, depth, states, mobile, speed
-├── react-bits.md     165 animated components, indexed by bundle weight
-└── react-bits-catalog.py   regenerates that index from the live registry
+└── reference.md      build specifics: type, icons, images, depth, states, mobile, speed
 ```
 
 Plus [**CATALOG.md**](CATALOG.md) — the 20 design skills worth having next to it, with their sources.
