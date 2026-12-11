@@ -5,10 +5,11 @@
 # repos so authors keep the credit.
 #
 #   ./install.sh                  main skill → Claude Code if ~/.claude exists, else ~/.agents/skills
-#   ./install.sh --agent <name>   claude | agents | codex | gemini | cursor | copilot | opencode | all
+#   ./install.sh --agent <name>   claude | agents | codex | gemini | antigravity | cursor | copilot | opencode | all
 #   ./install.sh --with-catalog   + every auto-installable skill in CATALOG.md
 #   ./install.sh --list           show what --with-catalog would fetch, install nothing
 #   ./install.sh --print          print the skill as one markdown file (for agents without skills)
+#   ./install.sh --zip            build pro-design-skill.zip here (for chat apps that take a skill upload)
 #   ./install.sh --force          overwrite skills that are already installed
 #   ./install.sh --dir <path>     install into any directory (overrides --agent)
 #
@@ -26,6 +27,7 @@ WITH_CATALOG=0
 FORCE=0
 LIST_ONLY=0
 PRINT_ONLY=0
+ZIP_ONLY=0
 REPO_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SKILL_SRC="${REPO_ROOT}/skills/${SKILL_NAME}"
 
@@ -60,7 +62,8 @@ while [ $# -gt 0 ]; do
     --force)        FORCE=1 ;;
     --list)         LIST_ONLY=1 ;;
     --print)        PRINT_ONLY=1 ;;
-    -h|--help)      sed -n '2,19p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --zip)          ZIP_ONLY=1 ;;
+    -h|--help)      sed -n '2,20p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *)              echo "unknown option: $1" >&2; exit 2 ;;
   esac
   shift
@@ -73,10 +76,11 @@ agent_dir() {
     agents)   echo "${HOME}/.agents/skills" ;;
     codex)    echo "${HOME}/.codex/skills" ;;
     gemini)   echo "${HOME}/.gemini/skills" ;;
+    antigravity) echo "${HOME}/.gemini/config/skills" ;;
     cursor)   echo "${HOME}/.cursor/skills" ;;
     copilot)  echo "${HOME}/.copilot/skills" ;;
     opencode) echo "${HOME}/.config/opencode/skills" ;;
-    *)        echo "unknown agent: $1 (claude | agents | codex | gemini | cursor | copilot | opencode | all)" >&2; exit 2 ;;
+    *)        echo "unknown agent: $1 (claude | agents | codex | gemini | antigravity | cursor | copilot | opencode | all)" >&2; exit 2 ;;
   esac
 }
 
@@ -85,6 +89,16 @@ if [ "$PRINT_ONLY" = 1 ]; then
   awk 'NR==1 && /^---$/ {fm=1; next} fm && /^---$/ {fm=0; next} !fm' "${SKILL_SRC}/SKILL.md"
   printf '\n\n---\n\n'
   sed 's/^# /## /' "${SKILL_SRC}/reference.md"
+  exit 0
+fi
+
+# --zip: the skill folder as one archive, for apps that install a skill by upload.
+if [ "$ZIP_ONLY" = 1 ]; then
+  command -v zip >/dev/null || { echo "zip is required for --zip" >&2; exit 1; }
+  out="${PWD}/${SKILL_NAME}.zip"
+  rm -f -- "$out"
+  (cd "${REPO_ROOT}/skills" && zip -qr "$out" "$SKILL_NAME" -x '*.DS_Store')
+  ok "$out"
   exit 0
 fi
 

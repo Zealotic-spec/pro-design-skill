@@ -33,7 +33,7 @@ git clone https://github.com/Zealotic-spec/pro-design-skill
 cd pro-design-skill
 ./install.sh                          # Claude Code if you have it, else the shared ~/.agents/skills
 ./install.sh --agent all              # Claude Code + the shared path every other agent reads
-./install.sh --agent cursor           # or: claude | agents | codex | gemini | copilot | opencode
+./install.sh --agent antigravity      # or: claude | agents | codex | gemini | cursor | copilot | opencode
 ./install.sh --with-catalog           # + 13 third-party design skills, fetched from their own repos
 ./install.sh --list                   # see exactly what that would fetch, install nothing
 ```
@@ -44,15 +44,24 @@ cd pro-design-skill
 | Codex | `~/.agents/skills/` or `~/.codex/skills/` | `$pro-design-skill` |
 | Cursor | `~/.agents/skills/` or `~/.cursor/skills/` | `/` menu in Agent chat |
 | Gemini CLI | `~/.agents/skills/` or `~/.gemini/skills/` | activated by the model |
+| Google Antigravity (app, IDE, CLI) | `~/.gemini/config/skills/` | activated by the model |
 | GitHub Copilot / VS Code | `~/.agents/skills/` or `~/.copilot/skills/` | `/` menu in chat |
 | OpenCode | `~/.agents/skills/` or `~/.config/opencode/skills/` | automatic |
 | Anything else | `./install.sh --dir <path>` | — |
 
-**An agent without skill support** (a chat app's custom instructions, a rules file, `AGENTS.md`, a system prompt): print the whole thing as one markdown file and paste it in.
+**A chat app that installs skills by upload** (for example the Claude apps): build the archive and upload it in the app's skills settings.
+
+```bash
+./install.sh --zip        # → pro-design-skill.zip
+```
+
+**Anything without skill support** (ChatGPT project or custom GPT instructions, a rules file, `AGENTS.md`, a system prompt): print the whole thing as one markdown file and paste it in.
 
 ```bash
 ./install.sh --print > PRO_DESIGN.md
 ```
+
+In a chat app with no terminal and no MCP servers, the skill can't fetch components or read other skills. It still runs the routes it can, says which sources were unavailable, and holds the full gate.
 
 Nothing is ever deleted. An already-installed skill is skipped unless you pass `--force`.
 

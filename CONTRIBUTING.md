@@ -36,6 +36,7 @@ If you'd rather your work not be listed here at all, open an issue and it comes 
 ```bash
 ./install.sh --list                     # no side effects
 ./install.sh --print | head             # no side effects
+./install.sh --zip                      # writes pro-design-skill.zip in the current directory
 ./install.sh --dir /tmp/test-skills --with-catalog
 ```
 
