@@ -29,7 +29,7 @@ One set per project. Size in multiples of 4 (16/20/24). Same `stroke-width` ever
 
 ## Images — the ladder, top to bottom
 
-1. **Generate to the art direction** — only after an explicit yes and a stated price. Repeat the direction, palette and lighting in the prompt. One place, one image: if it came out wrong, fix the prompt and regenerate that same one, don't fan out variants.
+1. **Generate to the art direction** — paid generation only after an explicit yes and a stated price; free local generation follows the same one-slot-one-image rule. Repeat the direction, palette and lighting in the prompt. One place, one image: if it came out wrong, fix the prompt and regenerate that same one, don't fan out variants.
 2. **Hard curation** — a set where every frame looks shot for one project (one light, one temperature, one crop).
 3. **Abstraction instead of photography** — gradient meshes, noise, patterns, typographic fields.
 4. **Stock last**, and only with a justification in gate item 05. Never: "team at laptops", "handshake", "pensive person at a window".
@@ -78,7 +78,7 @@ The check: open 375px and ask — was this designed for a phone, or flattened on
 
 ## Browser verification — temp files stay out of the project
 
-Playwright MCP writes screenshots and dumps into the **current directory**. One run drops `.playwright-mcp/` and loose PNGs into wherever you started.
+Browser tools (Playwright MCP and others) write screenshots and dumps into the **current directory**. One run drops `.playwright-mcp/` and loose PNGs into wherever you started.
 
 So: both the verification HTML and the screenshots go into a scratch directory, with the path passed explicitly (`browser_take_screenshot` with a full path). Before you report, confirm the project folder has no leftover `.playwright-mcp/`, verification `*.png`, or a stray local HTTP server.
 

@@ -28,13 +28,24 @@ If you'd rather your work not be listed here at all, open an issue and it comes 
 
 - **The gate is not negotiable.** Adding a ninth item is a discussion; making an item optional, adding an N/A escape, or letting the model self-award draft mode is not. Every one of those was already tried and every one of them turns into "I used best practices" within a week.
 - **New rules need a failure they prevent.** "Don't use Inter" is in there because of what shipped before it was. If you can't name what goes wrong without your rule, it's a preference, and preferences belong in a style preset.
+- **No personal or project data.** No names of people, clients, brands or private paths — the skill is generic, a project brings its own brand kit.
 - **Keep it terse.** The file is loaded into a context window on every design task. A paragraph that doesn't change a decision is a paragraph that costs tokens for nothing.
 
 ## Testing install.sh
 
 ```bash
 ./install.sh --list                     # no side effects
+./install.sh --print | head             # no side effects
 ./install.sh --dir /tmp/test-skills --with-catalog
 ```
 
-`--dir` keeps your real `~/.claude/skills` untouched.
+`--dir` keeps your real skills directories untouched.
+
+## Keeping it universal
+
+The skill has to work in every agent that reads `SKILL.md`. So in `SKILL.md`:
+
+- name MCP tools as `server.tool` (`21st.find`), never in one client's spelling (`mcp__21st__find`);
+- write paths through `$SKILLS`, never one agent's directory;
+- every optional source needs a stated fallback for when it isn't installed;
+- frontmatter stays inside the [Agent Skills spec](https://agentskills.io): `name`, `description`, `license`, `compatibility`, `metadata`.

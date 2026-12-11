@@ -1,6 +1,6 @@
 # The catalog
 
-Every design skill worth installing next to `frontend-design-skill`, with where it actually comes from.
+Every design skill and MCP server worth having next to `pro-design-skill`, with where it actually comes from. Skills here use the open `SKILL.md` format, so they work in any agent that reads it unless marked otherwise.
 
 This file is the part that keeps moving. New good design skills appear every week; when one is genuinely better than what's here, it goes in and the weak one goes out. Open an issue with a candidate.
 
@@ -12,7 +12,7 @@ Legend: **auto** = installed by `install.sh` · **manual** = you install it your
 
 ## Craft and motion — `emilkowalski/skills`
 
-[github.com/emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT · ⭐27.9k · **auto**
+[github.com/emilkowalski/skills](https://github.com/emilkowalski/skills) · MIT · ⭐64.6k · **auto**
 
 Emil Kowalski is the design engineer behind [Sonner](https://sonner.emilkowal.ski) and [Vaul](https://vaul.emilkowal.ski). This is the single highest-signal source in the catalog, and eight of the skills below come from it.
 
@@ -45,31 +45,28 @@ Install its own way instead if you prefer: `npx impeccable install`, then `/impe
 |---|---|
 | `ui-ux-pro-max` | A searchable database, not prose: 84 styles, 192 color palettes, 74 font pairings, 192 product types with reasoning rules, 98 UX guidelines, 25 chart types across 22 stacks. This is where palettes and font pairs come from when the project has no brand kit. |
 
-## Stack-specific — `mrgoonie/claudekit-skills`
+## Stack-specific — official skills
 
-[github.com/mrgoonie/claudekit-skills](https://github.com/mrgoonie/claudekit-skills) · **no license stated** · **auto**
-
-| Skill | What it gives you |
-|---|---|
-| `ui-styling` | shadcn/ui + Radix + Tailwind specifics: accessible dialogs, dropdowns, forms and tables, theming, dark mode, consistent styling patterns. Only useful on that stack — on any other, skip it. |
-
-The repo ships no license file, which means the author keeps every right by default. So `install.sh` clones it from upstream onto your machine instead of vendoring a copy here — nothing of theirs is redistributed by this repo, and the skill is yours to use on the same terms as if you had cloned it yourself. [@mrgoonie](https://github.com/mrgoonie): a `LICENSE` would settle this properly, and if you'd rather not be listed at all, open an issue and it comes out.
+| Skill | Source | What it gives you |
+|---|---|---|
+| `shadcn` | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) · MIT · **auto** | The official shadcn/ui skill: composition rules for Radix or Base UI + Tailwind v4, `components.json`, presets, registries. Replaces the third-party `ui-styling` that used to sit here. |
+| `vercel-react-best-practices` | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) · MIT (stated in the skill) · **auto** | React and Next.js performance rules from Vercel Engineering: rendering, data loading, bundle size. Only useful on that stack. |
 
 ## Taste and premium design — `Leonxlnx/taste-skill`
 
-[github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · MIT · ⭐77.6k · **auto**
+[github.com/Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) · MIT · ⭐128k · **auto**
 
-Anti-slop skills: override common LLM UI defaults (centered heroes, purple gradients, Inter everywhere) with prescriptive, metrics-driven design rules. Three of the six skills in this repo are bundled here; the other three (`redesign-existing-projects`, `industrial-brutalist-ui`, `stitch-design-taste`) are documented under [Unattributed](#unattributed) below pending verification against the same repo.
+Anti-slop skills: override common LLM UI defaults (centered heroes, purple gradients, Inter everywhere) with prescriptive, metrics-driven design rules.
 
 | Skill | What it gives you |
 |---|---|
 | `design-taste-frontend` | Senior UI/UX engineer persona enforcing metric-based rules (design variance, motion intensity, visual density) so output stops reading as generic AI slop. |
-| `high-end-visual-design` | The exact fonts, spacing, shadows, card structures and animations that make a site feel expensive — and a block list of the defaults that make AI design look cheap. |
-| `minimalist-ui` | Clean editorial interfaces: warm monochrome, typographic contrast, flat bento grids, muted pastels. No gradients, no heavy shadows. |
+
+As of December 2026 the repo ships only this one skill. `high-end-visual-design` (soft-skill) and `minimalist-ui` were removed upstream, so `install.sh` no longer fetches them. If you already have a copy, `pro-design-skill` still uses `high-end-visual-design` as an optional, lowest-priority source.
 
 ## Anthropic built-ins
 
-Shipped with Claude Code, nothing to install.
+Shipped with Claude apps, nothing to install. **Claude only** — in other agents, use any charting skill in place of `dataviz`.
 
 | Skill | What it gives you |
 |---|---|
@@ -95,7 +92,7 @@ They are listed because they are genuinely useful and because listing them is ho
 | `imagegen-frontend-web` | same | Image direction for premium website design references. One horizontal image per section — eight sections means eight images, never one compressed board. |
 | `imagegen-frontend-mobile` | same | The same discipline for mobile: app-native screen concepts and flows, multi-screen consistency, clean phone mockup framing. |
 
-The three style presets (`minimalist`, `brutalist`, `stitch`) each carry their own aesthetic and will fight a project's brand kit. `frontend-design-skill` never wires them up on its own — they are opt-in by name.
+The style presets (`minimalist`, `brutalist`, `stitch`) each carry their own aesthetic and will fight a project's brand kit. `pro-design-skill` never wires them up on its own — they are opt-in by name.
 
 ## Deliberately excluded
 
@@ -104,6 +101,7 @@ The three style presets (`minimalist`, `brutalist`, `stitch`) each carry their o
 | `taste-skill-v1` | Superseded by the v2 rewrite. Only install it if you need exact backward compatibility. |
 | `gpt-tasteskill` | Written for GPT/Codex, not Claude. Its Python-driven randomization does not transfer. |
 | `image-to-code-skill` | Same — built around Codex's image workflow. |
+| `ui-styling` ([mrgoonie/claudekit-skills](https://github.com/mrgoonie/claudekit-skills)) | Superseded by the official `shadcn` skill. Its repo also states no license. |
 
 ---
 
@@ -113,4 +111,8 @@ The three style presets (`minimalist`, `brutalist`, `stitch`) each carry their o
 |---|---|
 | **DESIGN.md library** — teardowns of 74 real design systems (Linear, Vercel, Stripe, Apple, Notion, Raycast, Figma, Supabase, Framer, Tesla, Nike, Spotify…). Colors, typography, layout, elevation, shapes, components, do's and don'ts, responsive behavior. | [VoltAgent/awesome-design-md](https://github.com/VoltAgent/awesome-design-md) · MIT |
 | **shadcn/ui** — base UI primitives (button, dialog, form, table, toast) via the `shadcn` MCP server, plus any third-party registry added to the project's `components.json`. | [ui.shadcn.com](https://ui.shadcn.com) · MIT |
-| **21st.dev MCP** — real components and themes instead of invented ones. Call order matters for quota: `get_inspiration` → `search` → `get_theme` (all free) → `get_component` (metered). | [21st.dev](https://21st.dev) |
+| **21st.dev MCP** — real components, themes, templates and landing-page sections. `find` searches for free; `find` with an id fetches code (metered on free plans); `show` lets you pick; `create` spends AI credits; `check` reviews UI code for free. | [21st.dev](https://21st.dev) |
+| **Awwwards MCP** — search and teardown of award-winning sites: section structure, type scales, motion fingerprints, `verify_build` against a reference. `npx -y awwwards-mcp`, no key; live capture needs Playwright. Take mechanisms, never pixels. | [INSANE0777/Awwwards-mcp](https://github.com/INSANE0777/Awwwards-mcp) · MIT |
+| **LazyWeb MCP** — ~15k screens and flows from shipped products, searched by outcome (onboarding, paywall, empty state). Public endpoint, no account. It's an external service: send generic descriptions, never project or client names. | `https://www.lazyweb.com/mcp/public` |
+| **Wensity registry** — ~100 Base UI + Tailwind v4 components and motion blocks for what `@shadcn` lacks, installed through the shadcn CLI. | [ui.wensity.com](https://ui.wensity.com) · MIT |
+| **Web Interface Guidelines** — Vercel's checklist for a final correctness pass: accessibility, focus, forms, mobile. A command, not a skill. | [vercel-labs/web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) · MIT |
